@@ -127,6 +127,17 @@ first queries after the warehouse resumes, and right after setup, are slower whi
 - "Generate a load test that replays my top 10 API query shapes with realistic parameters from my query history, and report p50, p95, and p99 by shape."
 - "Compare the cost of this design against my current reporting database using my numbers, and list the assumptions."
 
+For the full walkthrough, see [Build it with CoCo](BUILD-GUIDE.md#build-it-with-coco).
+
+## How it works
+
+- **Serving layer.** Dynamic tables shape current holdings and account summaries; interactive tables clustered by advisor and account serve the account page from an interactive warehouse.
+- **One lookup per widget.** Each widget is a single bound query on `ADVISOR_ID` and `ACCOUNT_ID`, run in parallel and timed.
+- **Duplicate path.** A simulated reporting copy and a reconciliation view show what a nightly copy can miss.
+- **Split data layer.** Sample mode reads a bundle captured from a live run; Live mode calls `app/api/*` with pooled connections.
+
+For the architecture, KPI definitions, and how to adapt the pack with Cortex Code, see [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
 ## Repository layout
 
 ```text
@@ -136,6 +147,7 @@ lib/                 Live queries (bound parameters, pooled connections), sample
 scripts/             Seeded data generator, sample capture, hosted example build, screenshot capture
 sql/                 setup.sql and cleanup.sql
 data/                Seeded peak-hour trace and data/README.md (planted stories)
+BUILD-GUIDE.md       Architecture, KPIs, and how to adapt the pack
 docs/                GitHub Pages guide, DESIGN.md, screenshots, and the hosted example (docs/try/)
 ```
 
