@@ -30,7 +30,7 @@ await shot(p, '03-holdings-performance');
 await p.goto(BASE + '/architecture'); await p.getByText('Copy load status').waitFor({ timeout: 30000 });
 await shot(p, '04-architecture');
 await p.getByRole('button', { name: /Compare positions for Hollis/ }).click();
-await p.getByText('Missing').first().waitFor({ timeout: 30000 });
+await p.getByRole('dialog').getByText('Missing', { exact: true }).first().waitFor({ timeout: 30000 });
 await shot(p, '05-recon-drawer');
 
 await p.goto(BASE + '/load-test'); await p.getByText('Every round trip, bucketed').waitFor({ timeout: 30000 });

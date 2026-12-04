@@ -26,7 +26,7 @@ function AdvisorChip() {
     <label className="chip-dark relative cursor-pointer" title="Viewing as: the API scopes every query to this advisor's book">
       <span className="w-6 h-6 rounded-md grid place-items-center text-[11px] font-bold" style={{ background: '#2e333d' }} aria-hidden>{a.initials}</span>
       <span className="hidden lg:flex flex-col leading-tight">
-        <span className="text-[10px] uppercase tracking-wider" style={{ color: '#a8acb5' }}>Viewing as</span>
+        <span className="text-[11px] uppercase tracking-wider" style={{ color: '#a8acb5' }}>Viewing as</span>
         <span className="font-medium">{a.name}</span>
       </span>
       <ChevronDown className="w-3.5 h-3.5" style={{ color: '#a8acb5' }} aria-hidden />
@@ -73,7 +73,7 @@ function Frame({ children }: { children: React.ReactNode }) {
             <LogoMark />
             <span className="leading-none">
               <span className="display font-semibold text-[16px] hidden min-[420px]:inline">Quillstone</span>
-              <span className="hidden sm:inline ml-2 text-[10.5px] uppercase tracking-[0.16em]" style={{ color: '#a8acb5' }}>Advisor Desk</span>
+              <span className="hidden sm:inline ml-2 text-[11px] uppercase tracking-[0.16em]" style={{ color: '#a8acb5' }}>Advisor Desk</span>
             </span>
           </Link>
           <nav className="hidden md:flex items-center ml-4" aria-label="Main">
