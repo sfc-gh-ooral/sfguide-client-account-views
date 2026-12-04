@@ -34,13 +34,13 @@
     --line: #dad5ca;
     --ink: #17191d;
     --ink-2: #4a4e57;
-    --saffron: #965700;
-    --saffron-soft: rgba(150, 87, 0, 0.10);
+    --saffron: #8a4f00;
+    --saffron-soft: rgba(138, 79, 0, 0.10);
     --on-saffron: #ffffff;
-    --mint: #0b7a63;
-    --mint-soft: rgba(11, 122, 99, 0.10);
-    --coral: #b83a26;
-    --coral-soft: rgba(184, 58, 38, 0.09);
+    --mint: #086b56;
+    --mint-soft: rgba(8, 107, 86, 0.10);
+    --coral: #a6321f;
+    --coral-soft: rgba(166, 50, 31, 0.09);
     --sky: #2f5fb3;
     --sky-soft: rgba(47, 95, 179, 0.09);
     --plum: #6b3fb0;
@@ -109,6 +109,7 @@ a { text-underline-offset: 3px; }
 .btn-ai { background: var(--plum-soft); border-color: color-mix(in srgb, var(--plum) 45%, transparent); color: var(--plum); }
 .input { height: 34px; width: 100%; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font-size: 13px; }
 .input:focus { outline: none; border-color: var(--saffron); }
+.input::placeholder { color: var(--ink-2); opacity: 1; }
 .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 9px; background: var(--panel-2); border: 1px solid var(--line); }
 .seg button { height: 26px; padding: 0 10px; border-radius: 6px; font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
 .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
@@ -173,7 +174,7 @@ a { text-underline-offset: 3px; }
 .step.active { color: var(--ink); }
 .step.done { color: var(--ink-2); }
 .cursor::after { content: "▍"; color: var(--plum); animation: blink 1s steps(1) infinite; margin-left: 1px; }
-.cite { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 16px; padding: 0 4px; margin-left: 4px; border-radius: 4px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; background: var(--plum-soft); color: var(--plum); vertical-align: 1px; }
+.cite { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 16px; padding: 0 4px; margin-left: 4px; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; background: var(--plum-soft); color: var(--plum); vertical-align: 1px; }
 
 /* Architecture rail */
 .node { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; min-width: 0; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); }

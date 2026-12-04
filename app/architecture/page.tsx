@@ -39,7 +39,18 @@ function Compare({ r }: { r: Recon }) {
     ['Accounts that disagree with the source', int(r.totalBreaks), '0 (it is the source)', r.totalBreaks === 0],
   ];
   return (
-    <div className="overflow-x-auto">
+    <>
+    {/* Phones: each measure stacks both paths so neither column hides behind a sideways scroll. */}
+    <dl className="md:hidden">
+      {rows.map(([m, b, a]) => (
+        <div key={m} className="px-4 py-2.5 border-b last:border-b-0 space-y-1" style={{ borderColor: 'var(--line)' }}>
+          <dt className="text-2">{m}</dt>
+          <dd className="grid grid-cols-[88px_1fr] gap-2 text-[12.5px]"><span className="text-2">Copy</span><span className="mono">{b}</span></dd>
+          <dd className="grid grid-cols-[88px_1fr] gap-2 text-[12.5px]"><span className="text-2">Snowflake</span><span className="mono" style={{ color: 'var(--mint)' }}>{a}</span></dd>
+        </div>
+      ))}
+    </dl>
+    <div className="hidden md:block overflow-x-auto">
       <table className="tbl">
         <thead><tr><th>Measure</th><th>Duplicate reporting copy</th><th>Served from Snowflake</th></tr></thead>
         <tbody>{rows.map(([m, b, a]) => (
@@ -47,6 +58,7 @@ function Compare({ r }: { r: Recon }) {
         ))}</tbody>
       </table>
     </div>
+    </>
   );
 }
 
@@ -144,7 +156,18 @@ export default function Architecture() {
           {r && r.breaks.length === 0 && <div className="p-6 text-sm text-2 text-center">No mismatches in this book. Switch advisor to see the planted break in {ADVISORS['ADV-0017'].name}’s book.</div>}
           {r && r.breaks.length > 0 && (
             <>
-              <div className="overflow-x-auto">
+              <ul className="md:hidden" aria-label="Accounts that disagree">
+                {r.breaks.map((b) => (
+                  <li key={b.ACCOUNT_ID} className="px-4 py-2.5 border-b last:border-b-0 flex items-center gap-3" style={{ borderColor: 'var(--line)' }}>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-medium">{b.ACCOUNT_NAME}</div>
+                      <div className="text-[12px] text-2"><span className="mono">{b.ACCOUNT_ID}</span> · <span className="mono"><span style={{ color: 'var(--coral)' }}>{b.COPY_POSITIONS}</span> / {b.SERVING_POSITIONS}</span> positions · <span className="mono">{usdShort(b.SERVING_VALUE - b.COPY_VALUE)}</span> missing</div>
+                    </div>
+                    <button className="btn !h-9 shrink-0" onClick={() => setOpen(b)} aria-label={`Compare positions for ${b.ACCOUNT_NAME}`}>Compare <ArrowRight className="w-3.5 h-3.5" aria-hidden /></button>
+                  </li>
+                ))}
+              </ul>
+              <div className="hidden md:block overflow-x-auto">
                 <table className="tbl">
                   <thead><tr><th>Account</th><th className="num">Positions</th><th className="num">Missing value</th><th /></tr></thead>
                   <tbody>{r.breaks.map((b) => (
