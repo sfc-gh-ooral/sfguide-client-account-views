@@ -37,16 +37,19 @@ the main visual material, the way a race clock or a network waterfall does.
 | `--line` | `#2E333D` | `#DAD5CA` | Hairlines |
 | `--ink` | `#ECEAE4` | `#17191D` | Primary text |
 | `--ink-2` | `#A8ACB5` | `#4A4E57` | Secondary text |
-| `--saffron` | `#F2A93B` | `#965700` | Brand, timing, focus, primary actions |
-| `--mint` | `#3DD6B5` | `#0B7A63` | Single-source / healthy / fast |
-| `--coral` | `#FF7A66` | `#B83A26` | Reconciliation break / slow / error |
+| `--saffron` | `#F2A93B` | `#8A4F00` | Brand, timing, focus, primary actions |
+| `--mint` | `#3DD6B5` | `#086B56` | Single-source / healthy / fast |
+| `--coral` | `#FF7A66` | `#A6321F` | Reconciliation break / slow / error |
 | `--sky` | `#7FB2FF` | `#2F5FB3` | Benchmark lines, info |
 | `--plum` | `#C99BFF` | `#6B3FB0` | AI only |
 
 Saffron on graphite is the signature. Text pairs were checked against WCAG AA (4.5:1 for body
 text): saffron `#F2A93B` on `#1A1D23` is 8.5:1, mint 9.2:1, coral 6.6:1, `--ink-2` 7.4:1; in light
-mode `#965700` on `#F3F1EC` is 5.1:1, mint `#0B7A63` and coral `#B83A26` are at least 4.6:1, and
-`--ink-2` is 8.3:1 on white. Ink `#15171B` on a saffron button is 9.0:1.
+mode `#8A4F00` on `#F3F1EC` is 5.8:1, mint `#086B56` and coral `#A6321F` are at least 5.3:1 on
+`--panel-2` (and at least 4.6:1 on their own soft pill tints), and `--ink-2` is 8.3:1 on white.
+Ink `#15171B` on a saffron button is 9.0:1 (dark); white on `#8A4F00` is 6.6:1 (light). The light
+saffron, mint and coral were darkened from `#965700`, `#0B7A63` and `#B83A26` (same hues) because
+pills on their soft tints measured 4.0 to 4.4:1.
 
 ### Typography
 
@@ -70,7 +73,21 @@ mode `#965700` on `#F3F1EC` is 5.1:1, mint `#0B7A63` and coral `#B83A26` are at 
 ### Density
 
 Medium-high, like a trading or operations tool: 13–14 px body, 32–36 px table rows, numbers right
-aligned. KPI tiles are compact strips, not large cards.
+aligned. KPI tiles are compact strips, not large cards. The smallest text anywhere is 11 px (eyebrows,
+axis ticks, citation chips, the header's "Viewing as" and "Advisor Desk" labels).
+
+### Phones and accessibility
+
+- **No measure behind a sideways scroll at 390 px.** Holdings, the Architecture side-by-side and
+  reconciliation tables, and the Load lab run log are tables from `md`; below `md` each row stacks
+  so value, weight, both paths, and p50/p95/p99 stay on screen. No page-level horizontal scroll.
+- **Real controls only.** Rail rows, pills, sort headers, Compare and View are `<button>`s; the
+  clickable reconciliation `<tr>` is a mouse shortcut for its own Compare button. The drawer closes
+  on Escape and takes focus when it opens.
+- Placeholders use `--ink-2` so empty inputs still meet AA. Focus is a 2 px saffron outline.
+- Unknown routes get `app/not-found.tsx`; the favicon is `app/icon.svg`, the stopwatch mark.
+- Before a PR: run the detector at 1440x900 and 390x844, walk the four screens at both widths with
+  the keyboard once, then `npm run build:example && npm run capture`.
 
 ### Signature components
 

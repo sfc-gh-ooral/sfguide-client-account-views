@@ -146,7 +146,7 @@ export default function LoadLab() {
           <div>
             <div className="flex justify-between text-[12.5px] mb-1.5"><label htmlFor="sess" className="text-2">Concurrent sessions</label><span className="mono font-semibold">{sessions}</span></div>
             <input id="sess" type="range" min={4} max={32} step={4} value={sessions} onChange={(e) => setSessions(+e.target.value)} className="w-full accent-[var(--saffron)]" />
-            <div className="flex justify-between mono text-[10.5px] text-2"><span>4</span><span>32</span></div>
+            <div className="flex justify-between mono text-[11px] text-2"><span>4</span><span>32</span></div>
           </div>
           <div>
             <div className="text-[12.5px] text-2 mb-1.5">Duration</div>
@@ -173,7 +173,25 @@ export default function LoadLab() {
         </div>
       </div>
       <Panel eyebrow="Run log" title="Runs in this session and captured runs" right={<Activity className="w-4 h-4 text-2" aria-hidden />}>
-        <div className="overflow-x-auto">
+        {/* Phones: one stacked row per run so the percentiles never sit behind a sideways scroll. */}
+        <ul className="md:hidden" aria-label="Runs">
+          {runs.map((r, i) => (
+            <li key={`${r.startedAt}-${i}`} className="px-4 py-2.5 border-b last:border-b-0 space-y-1.5" style={{ borderColor: 'var(--line)', background: r === result ? 'var(--saffron-soft)' : undefined }}>
+              <div className="flex items-center gap-2">
+                <span className={`pill ${r.source === 'live' ? 'pill-mint' : 'pill-quiet'}`}>{r.source}</span>
+                <span className="min-w-0 flex-1 truncate">{PROFILES.find((p) => p.k === r.profile)?.label}</span>
+                <button className="btn !h-9 shrink-0" onClick={() => setResult(r)}>View</button>
+              </div>
+              <div className="mono text-[12px] text-2 flex flex-wrap gap-x-3 gap-y-0.5">
+                <span>{r.sessions} sessions</span><span>{int(r.queries)} q</span><span>{r.qps} q/s</span><span>{r.errors} errors</span>
+              </div>
+              <div className="mono text-[12.5px] flex flex-wrap gap-x-3">
+                <span><span className="text-2">p50</span> {r.p50}</span><span><span className="text-2">p95</span> {r.p95}</span><span><span className="text-2">p99</span> {r.p99} ms</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden md:block overflow-x-auto">
           <table className="tbl">
             <thead><tr><th>Source</th><th>Profile</th><th className="num">Sessions</th><th className="num">Queries</th><th className="num">q/s</th><th className="num">p50</th><th className="num">p95</th><th className="num">p99</th><th className="num">Errors</th><th /></tr></thead>
             <tbody>{runs.map((r, i) => (

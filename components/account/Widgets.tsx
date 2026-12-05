@@ -30,7 +30,7 @@ export function Waterfall({ page }: { page: AccountPage }) {
             <span className={`mono text-right ${latClass(page.timings[w.k])}`}><b style={{ color: 'inherit' }}>{page.timings[w.k]} ms</b></span>
           </div>
         ))}
-        <div className="grid grid-cols-[88px_1fr_64px] sm:grid-cols-[104px_1fr_150px_64px] gap-3 mono text-[10.5px] text-2">
+        <div className="grid grid-cols-[88px_1fr_64px] sm:grid-cols-[104px_1fr_150px_64px] gap-3 mono text-[11px] text-2">
           <span /><div className="flex justify-between"><span>0</span><span>{scale / 2}</span><span>{scale} ms</span></div>
         </div>
         <p className="text-[12px] text-2 pt-1">
@@ -85,7 +85,18 @@ export function Holdings({ page }: { page: AccountPage }) {
             ))}
           </ul>
         </div>
-        <div className="overflow-x-auto">
+        {/* Phones: one stacked row per position so value and weight never sit behind a sideways scroll. */}
+        <ul className="md:hidden border-t" style={{ borderColor: 'var(--line)' }} aria-label="Positions">
+          {rows.map((h: Holding) => (
+            <li key={h.SECURITY_ID} className="px-4 py-2.5 border-b last:border-b-0 grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5" style={{ borderColor: 'var(--line)' }}>
+              <span className="font-medium min-w-0">{h.SECURITY_NAME}</span>
+              <span className="mono text-right">{usd(h.MARKET_VALUE)}</span>
+              <span className="text-[12px] text-2 min-w-0"><span className="mono">{h.SECURITY_ID}</span> · {h.ASSET_CLASS} · <span className="mono">{int(h.QUANTITY)} × {usd(h.PRICE, 2)}</span></span>
+              <span className="mono text-[12px] text-right">{((h.MARKET_VALUE / total) * 100).toFixed(1)}%</span>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden md:block overflow-x-auto">
           <table className="tbl">
             <thead><tr>{th('SECURITY_NAME', 'Fund', false)}<th>Class</th>{th('QUANTITY', 'Qty')}<th className="num">Price</th>{th('MARKET_VALUE', 'Value')}<th className="num">Weight</th></tr></thead>
             <tbody>
