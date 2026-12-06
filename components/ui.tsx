@@ -1,7 +1,8 @@
 'use client';
 
 import { AlertTriangle, Check, Loader2, Sparkles, Timer, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 
 // ---------- Formatting ----------
 export const usd = (n: number, digits = 0) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -99,19 +100,12 @@ export function Empty({ title, hint }: { title: string; hint?: string }) {
 }
 
 export function Drawer({ open, onClose, title, subtitle, children }: { open: boolean; onClose: () => void; title: React.ReactNode; subtitle?: React.ReactNode; children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k);
-    ref.current?.focus();
-    return () => window.removeEventListener('keydown', k);
-  }, [open, onClose]);
+  useDialogKeys(open, onClose);
   if (!open) return null;
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <div className="drawer" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : 'Details'} tabIndex={-1} ref={ref}>
+      <div className="drawer" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : 'Details'} tabIndex={-1}>
         <header className="panel-head">
           <div className="min-w-0"><h2 className="panel-title truncate">{title}</h2>{subtitle && <div className="text-xs text-2 mt-0.5">{subtitle}</div>}</div>
           <button className="btn !px-2" onClick={onClose} aria-label="Close"><X className="w-4 h-4" /></button>
